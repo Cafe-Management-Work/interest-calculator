@@ -1,0 +1,38 @@
+{
+  "family": "interest-calculator-task",
+  "networkMode": "awsvpc",
+  "executionRoleArn": "arn:aws:iam::047600600067:role/ecsTaskExecutionRole",
+  "cpu": "512",
+  "memory": "1024",
+  "requiresCompatibilities": [
+    "FARGATE"
+  ],
+  "containerDefinitions": [
+    {
+      "name": "interest-calculator",
+      "image": "sandeep9490/interest-calculator:v1",
+      "essential": true,
+      "portMappings": [
+        {
+          "containerPort": 8080,
+          "hostPort": 8080,
+          "protocol": "tcp"
+        }
+      ],
+      "environment": [
+        {
+          "name": "RDS_HOST",
+          "value": "database-1.cw5i44sweq6k.us-east-1.rds.amazonaws.com"
+        },
+        {
+          "name": "RDS_USERNAME",
+          "value": "admin"
+        },
+        {
+          "name": "RDS_PASSWORD",
+          "value": "admin12345"
+        }
+      ]
+    }
+  ]
+}
