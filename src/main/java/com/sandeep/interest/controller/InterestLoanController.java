@@ -44,6 +44,7 @@ public class InterestLoanController {
         return ResponseEntity.ok(interestLoanService.getPersonById(personId, asOfDate));
     }
 
+
     @PostMapping("/{personId}/loans")
     public ResponseEntity<LoanResponseDto> addLoan(
             @PathVariable Long personId,
